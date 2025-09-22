@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Consent Mode Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 1. Consent Mode defaults (MUST run before any Google scripts) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'personalization_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+
+    // Tell Enzuzo which consent mode API we're using
+    window.__enzuzo = window.__enzuzo || {};
+    window.__enzuzo.consentMode = window.__enzuzo.consentMode || {};
+    window.__enzuzo.consentMode.gtagScriptVersion = 1;
+  </script>
+
+  <!-- 2. Enzuzo cookie bar -->
+  <!-- Replace YOUR-CUSTOMER-ID with the one Enzuzo gives you -->
+  <script src="https://app.enzuzo.com/scripts/cookiebar/YOUR-CUSTOMER-ID" defer></script>
+
+  <!-- 3. Google Analytics 4 global site tag -->
+  <!-- Replace G-XXXXXXXXXX with your GA4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 2rem;
+      line-height: 1.6;
+    }
+    h1 { color: #2c3e50; }
+    button {
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background-color: #4CAF50;
+      color: white;
+    }
+    button:hover { background-color: #45a049; }
+  </style>
+</head>
+<body>
+  <h1>Consent Mode Demo Site</h1>
+  <p>This is a demo page using Enzuzo + Google Consent Mode + GA4.</p>
+  <p>Click the button below to send a <code>sign_up</code> event to GA4.</p>
+  <button id="signup-button">Sign Up</button>
+
+  <script>
+    // Fire a custom GA4 event when button is clicked
+    document.getElementById('signup-button').addEventListener('click', function() {
+      gtag('event', 'sign_up', {
+        method: 'demo_button'
+      });
+      alert('Sign-up event sent! Check GA4 Realtime to verify.');
+    });
+  </script>
+</body>
+</html>
